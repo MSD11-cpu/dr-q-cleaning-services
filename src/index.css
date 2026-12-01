@@ -1,0 +1,63 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Cormorant Garamond", Georgia, serif;
+  --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+
+  --color-ivory: #FBF9F5;
+  --color-stone: #F1EDE4;
+  --color-emerald-deep: #0B2B22;
+  --color-emerald-mid: #124033;
+  --color-emerald-accent: #0F513E;
+  --color-ink: #111C18;
+  --color-muted: #4B5B54;
+  --color-brass: #B5945B;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    background-color: #FBF9F5;
+    color: #111C18;
+  }
+
+  h1, h2, h3, .font-display {
+    font-family: var(--font-display);
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Custom accessible focus ring */
+:focus-visible {
+  outline: 2px solid #0F513E;
+  outline-offset: 2px;
+}
+
+/* Before/after range slider thumb styling */
+input[type="range"].ba-slider {
+  -webkit-appearance: none;
+  appearance: none;
+  background: transparent;
+}
+
+input[type="range"].ba-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 44px;
+  height: 44px;
+  border-radius: 9999px;
+  background: transparent;
+  cursor: ew-resize;
+}
+
+input[type="range"].ba-slider::-moz-range-thumb {
+  width: 44px;
+  height: 44px;
+  border-radius: 9999px;
+  background: transparent;
+  border: none;
+  cursor: ew-resize;
+}
