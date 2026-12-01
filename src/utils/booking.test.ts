@@ -24,10 +24,10 @@ test('validateBookingEnquiry rejects empty required fields', () => {
 test('validateBookingEnquiry accepts valid Lagos booking input', () => {
   const res = validateBookingEnquiry({
     fullName: 'Tunde Adeyemi',
-    phone: '0813 736 1625',
+    phone: '+234 813 736 1625',
     location: 'Lekki Phase 1, Lagos',
-    service: 'Residential Deep Cleaning',
-    propertyNotes: '3 bedroom duplex, post-renovation',
+    service: 'Move-In Cleaning',
+    propertyNotes: '3 bedroom flat',
   });
   assert.equal(res.valid, true);
   assert.deepEqual(res.errors, {});
@@ -38,16 +38,16 @@ test('buildWhatsAppEnquiryMessage formats structured inquiry cleanly', () => {
     fullName: 'Amaka Okafor',
     phone: '+2348012345678',
     location: 'Isolo, Lagos',
-    service: 'Upholstery, Sofa & Area Rug Cleaning',
-    propertyNotes: '5-seater fabric sofa and living room rug',
+    service: 'Sofa / Upholstery Cleaning',
+    propertyNotes: '5-seater fabric sofa',
   });
   assert.match(msg, /Name: Amaka Okafor/);
   assert.match(msg, /Location: Isolo, Lagos/);
-  assert.match(msg, /Service: Upholstery, Sofa & Area Rug Cleaning/);
-  assert.match(msg, /Details: 5-seater fabric sofa/);
+  assert.match(msg, /Service: Sofa \/ Upholstery Cleaning/);
+  assert.match(msg, /Notes: 5-seater fabric sofa/);
 });
 
-test('buildWhatsAppUrl targets verified business WhatsApp number', () => {
+test('buildWhatsAppUrl targets verified +234 813 736 1625 WhatsApp number', () => {
   const url = buildWhatsAppUrl('Hello DR. Q');
   assert.equal(url, 'https://wa.me/2348137361625?text=Hello%20DR.%20Q');
 });

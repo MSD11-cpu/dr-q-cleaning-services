@@ -1,27 +1,24 @@
 @import "tailwindcss";
 
 @theme {
-  --font-display: "Cormorant Garamond", Georgia, serif;
+  --font-display: "Outfit", -apple-system, BlinkMacSystemFont, sans-serif;
   --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
 
-  --color-ivory: #FBF9F5;
-  --color-stone: #F1EDE4;
-  --color-emerald-deep: #0B2B22;
-  --color-emerald-mid: #124033;
-  --color-emerald-accent: #0F513E;
-  --color-ink: #111C18;
-  --color-muted: #4B5B54;
-  --color-brass: #B5945B;
+  --color-royal: #0049FC;
+  --color-royal-dark: #0039CC;
+  --color-obsidian: #0A0A0C;
+  --color-surface: #F4F6FA;
+  --color-muted: #4E5664;
 }
 
 @layer base {
   html {
     font-family: var(--font-sans);
-    background-color: #FBF9F5;
-    color: #111C18;
+    background-color: #FFFFFF;
+    color: #0A0A0C;
   }
 
-  h1, h2, h3, .font-display {
+  h1, h2, h3, h4, .font-display {
     font-family: var(--font-display);
   }
 }
@@ -30,13 +27,11 @@
   font-variant-numeric: tabular-nums;
 }
 
-/* Custom accessible focus ring */
 :focus-visible {
-  outline: 2px solid #0F513E;
+  outline: 2px solid #0049FC;
   outline-offset: 2px;
 }
 
-/* Before/after range slider thumb styling */
 input[type="range"].ba-slider {
   -webkit-appearance: none;
   appearance: none;

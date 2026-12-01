@@ -5,9 +5,8 @@ export interface MediaAsset {
   src: string;
   alt: string;
   caption: string;
-  locationLabel: string;
+  sectionTag: string;
   category: MediaCategory;
-  aspect?: 'portrait' | 'landscape' | 'square';
 }
 
 export interface VideoAsset {
@@ -20,114 +19,113 @@ export interface VideoAsset {
 }
 
 /**
- * Central media registry for DR. Q Cleaning Services.
- * All images are verified local photographs cropped from authentic business documentation.
- * Replace any entry here to update imagery across the entire site.
+ * Central section-indexed asset registry for DR. Q Cleaning & Fumigation Services.
+ * Official logo and supplied photos/videos are tracked per section for seamless replacement
+ * as additional section assets arrive.
  */
 export const MEDIA_ASSETS = {
-  hero: {
-    video: '/assets/aistudio/videoplayback-2_9cd41950.mp4',
-    poster: '/assets/images/luxury-living-room-after.jpg',
-    fallbackAlt: 'Spotless double-height Lagos residence finished by DR. Q Cleaning Services',
+  brand: {
+    logo: '/assets/aistudio/file_00000000e35882109c204df5385ba798_d865b5f5.png',
+    logoAlt: 'DR. Q Cleaning & Fumigation Services official logo',
+    status: 'official-supplied',
   },
-  intro: {
-    teamLead: {
-      id: 'team-lead-uniform',
-      src: '/assets/images/team-drq-uniform.jpg',
-      alt: 'DR. Q Cleaning & Fumigation Services supervisor arriving on site in branded blue uniform and hard hat',
-      caption: 'Site inspection and home reset preparation by our field team',
-      locationLabel: 'Lagos Field Team',
-      category: 'residential' as MediaCategory,
-    },
-    luxuryResidence: {
-      id: 'luxury-residence-finish',
-      src: '/assets/images/luxury-living-room-after.jpg',
-      alt: 'Completed double-height marble living room and glass staircase cleaned by DR. Q Cleaning Services',
-      caption: 'Post-construction finishing for double-height marble interiors',
-      locationLabel: 'Completed Residence',
-      category: 'residential' as MediaCategory,
-    },
+  hero: {
+    mainImage: '/assets/images/luxury-living-room-after.jpg',
+    mainAlt: 'Spotless double-height residence finished by DR. Q Cleaning & Fumigation Services in Lagos',
+    walkthroughVideo: '/assets/aistudio/videoplayback-2_9cd41950.mp4',
+    status: 'active-business-photo',
   },
   services: {
-    residential: '/assets/images/luxury-living-room-after.jpg',
-    commercial: '/assets/images/window-floor-cleaning.jpg',
-    upholstery: '/assets/images/sofa-extraction-machine.jpg',
-    rugs: '/assets/images/area-rug-cleaning.jpg',
+    beforeAfter: '/assets/images/ba-pool-after.jpg',
+    sofaUpholstery: '/assets/images/sofa-extraction-machine.jpg',
+    residential: '/assets/images/upholstery-armchair-overhead.jpg',
+    moveIn: '/assets/images/after-bedroom-floor.jpg',
+    postConstruction: '/assets/images/after-bathroom-marble.jpg',
     windows: '/assets/images/window-floor-cleaning.jpg',
     fumigation: '/assets/images/pest-control-treatment.jpg',
+  },
+  team: {
+    supervisor: {
+      id: 'team-supervisor',
+      src: '/assets/images/team-drq-uniform.jpg',
+      alt: 'DR. Q Cleaning & Fumigation Services technician in branded royal blue uniform on site in Lagos',
+      caption: 'Uniformed field supervision from intake assessment to handover',
+      sectionTag: 'Operations & Field Crew',
+      category: 'residential' as MediaCategory,
+    },
+    arrival: {
+      id: 'team-arrival',
+      src: '/assets/images/team-lead-arrival.jpg',
+      alt: 'DR. Q field lead conducting pre-clean site briefing inside a Lagos residence',
+      caption: 'Pre-clean site assessment prior to deep home reset',
+      sectionTag: 'Site Briefing',
+      category: 'residential' as MediaCategory,
+    },
   },
   gallery: [
     {
       id: 'gal-luxury-living',
       src: '/assets/images/luxury-living-room-after.jpg',
-      alt: 'Double-height marble wall and glossy white floor tiles after deep residential cleaning',
-      caption: 'Double-height marble living space and glass balustrade detailing',
-      locationLabel: 'Residential Finishing',
+      alt: 'Double-height marble wall and polished floor tiles after residential finishing',
+      caption: 'Double-height marble wall and glossy floor finishing',
+      sectionTag: 'Post-Construction & Residential',
       category: 'residential',
-      aspect: 'portrait',
     },
     {
       id: 'gal-sofa-extraction',
       src: '/assets/images/sofa-extraction-machine.jpg',
       alt: 'DR. Q technician operating wet-dry extraction vacuum on grey fabric sofa cushions',
-      caption: 'Deep-fibre hot extraction on modular fabric seating',
-      locationLabel: 'Upholstery Care',
+      caption: 'Industrial wet-dry extraction on modular sofa cushions',
+      sectionTag: 'Sofa / Upholstery Cleaning',
       category: 'upholstery',
-      aspect: 'portrait',
     },
     {
       id: 'gal-area-rug',
       src: '/assets/images/area-rug-cleaning.jpg',
-      alt: 'Technician performing rotary brush shampooing and vacuum extraction on an ornate cream area rug',
+      alt: 'Technician performing rotary brush shampooing and extraction on a cream area rug',
       caption: 'Rotary agitation and rinse extraction on woven area rugs',
-      locationLabel: 'Rug Restoration',
+      sectionTag: 'Area Rug Cleaning',
       category: 'upholstery',
-      aspect: 'portrait',
     },
     {
       id: 'gal-window-floor',
       src: '/assets/images/window-floor-cleaning.jpg',
-      alt: 'Technician in high-visibility vest detailing tall interior windows over polished marble-look flooring',
-      caption: 'Window frame detailing and marble floor restoration',
-      locationLabel: 'Windows & Floors',
+      alt: 'Specialist in high-visibility vest detailing tall interior windows over tiled flooring',
+      caption: 'Window frame detailing and marble-look floor restoration',
+      sectionTag: 'Window & Floor Detailing',
       category: 'residential',
-      aspect: 'portrait',
     },
     {
       id: 'gal-pest-control',
       src: '/assets/images/pest-control-treatment.jpg',
       alt: 'Specialist applying high-reach perimeter fumigation treatment around ceiling corners and drapery',
-      caption: 'Targeted indoor perimeter treatment and bed bug extermination',
-      locationLabel: 'Fumigation & Pest Control',
+      caption: 'High-reach perimeter fumigation and bed bug extermination',
+      sectionTag: 'Targeted Fumigation',
       category: 'fumigation',
-      aspect: 'portrait',
     },
     {
       id: 'gal-velvet-armchair',
       src: '/assets/images/upholstery-velvet-detail.jpg',
-      alt: 'DR. Q specialist hand-brushing a charcoal velvet armchair during residential upholstery servicing',
-      caption: 'Delicate velvet upholstery agitation and stain lift',
-      locationLabel: 'Velvet Detailing',
+      alt: 'DR. Q specialist hand-cleaning a charcoal velvet armchair in a Lagos living room',
+      caption: 'Targeted velvet armchair agitation and stain lift',
+      sectionTag: 'Upholstery Detailing',
       category: 'upholstery',
-      aspect: 'portrait',
     },
     {
       id: 'gal-armchair-overhead',
       src: '/assets/images/upholstery-armchair-overhead.jpg',
-      alt: 'Overhead view of DR. Q Cleaning & Fumigation Services specialist cleaning living room seating',
-      caption: 'Full living room suite conditioning and surface sanitation',
-      locationLabel: 'Suite Refresh',
+      alt: 'Overhead view of DR. Q Cleaning & Fumigation Services specialist servicing living room seating',
+      caption: 'Full living room seating and floor sanitation',
+      sectionTag: 'Residential Living Room',
       category: 'upholstery',
-      aspect: 'portrait',
     },
     {
       id: 'gal-bathroom-marble',
       src: '/assets/images/after-bathroom-marble.jpg',
-      alt: 'Sanitized marble-patterned bathroom walls, pedestal sink, and tiled floor after residential cleaning',
-      caption: 'Sanitized bath fixtures and descaled stone-look wall tiles',
-      locationLabel: 'Bath & Tile Care',
+      alt: 'Clean marble-patterned bathroom walls, pedestal sink, and tiled floor after residential cleaning',
+      caption: 'Descaled marble bathroom walls, sink, and tiled flooring',
+      sectionTag: 'Move-In Bath Detailing',
       category: 'residential',
-      aspect: 'portrait',
     },
   ] satisfies MediaAsset[],
   videos: [
@@ -135,8 +133,8 @@ export const MEDIA_ASSETS = {
       id: 'vid-home-walkthrough',
       src: '/assets/aistudio/videoplayback-2_9cd41950.mp4',
       poster: '/assets/images/after-bedroom-floor.jpg',
-      title: 'Completed Apartment Walkthrough',
-      caption: 'Post-service inspection across bedroom floors, fittings, and marble-tiled bath.',
+      title: 'Move-In Apartment Walkthrough',
+      caption: 'Post-cleaning floor, window, and marble bathroom inspection.',
       category: 'residential',
     },
     {
@@ -144,40 +142,70 @@ export const MEDIA_ASSETS = {
       src: '/assets/aistudio/videoplayback-1_b5e3ab43.mp4',
       poster: '/assets/images/team-lead-arrival.jpg',
       title: 'Full Home Reset Intake',
-      caption: 'On-site assessment prior to full decluttering, deep cleaning, and reset.',
+      caption: 'On-site briefing prior to full decluttering and deep reset.',
       category: 'residential',
     },
     {
       id: 'vid-floor-prep',
       src: '/assets/aistudio/videoplayback_a50dfbbd.mp4',
       poster: '/assets/images/after-bedroom-floor.jpg',
-      title: 'Bedroom & Fixture Detailing',
-      caption: 'Methodical sweeping, appliance wipe-down, and floor preparation.',
+      title: 'Bedroom & Surface Preparation',
+      caption: 'Methodical sweeping, fixture wipe-down, and floor prep.',
       category: 'residential',
     },
   ] satisfies VideoAsset[],
   beforeAfter: [
     {
-      id: 'ba-home-reset',
-      title: 'Full Residential Reset & Surface Finishing',
-      subtitle: 'From heavily cluttered move-in conditions to polished, dust-free living spaces.',
-      beforeSrc: '/assets/images/before-room-reset.jpg',
-      beforeAlt: 'Cluttered residential living space prior to DR. Q Cleaning Services home reset',
-      beforeLabel: 'Before: Intake Inspection',
-      afterSrc: '/assets/images/luxury-living-room-after.jpg',
-      afterAlt: 'Spotless double-height tiled living room after DR. Q deep cleaning and finishing',
-      afterLabel: 'After: Finished Interior',
+      id: 'ba-pool',
+      category: 'Pool & Exterior Deck',
+      title: 'Swimming Pool & Wooden-Tile Deck Restoration',
+      subtitle:
+        'Algae buildup, stagnant debris, and dusty surround cleared to crystal-blue mosaic tiles and clean decking.',
+      beforeSrc: '/assets/images/ba-pool-before.jpg',
+      beforeAlt: 'Swimming pool filled with green algae water and debris prior to DR. Q restoration',
+      beforeLabel: 'BEFORE',
+      afterSrc: '/assets/images/ba-pool-after.jpg',
+      afterAlt: 'Crystal-blue tiled swimming pool and clean wooden-tile deck after DR. Q cleaning',
+      afterLabel: 'AFTER',
     },
     {
-      id: 'ba-bedroom-bath',
-      title: 'Move-In Bedroom & Tiled Suite Preparation',
-      subtitle: 'Clearing debris and preparing floors, window grilles, and fixtures for immediate occupancy.',
-      beforeSrc: '/assets/images/team-lead-arrival.jpg',
-      beforeAlt: 'Stacked luggage and household items awaiting deep residential clean',
-      beforeLabel: 'Before: Pre-Clean Assessment',
-      afterSrc: '/assets/images/after-bedroom-floor.jpg',
-      afterAlt: 'Polished sunlit tiled bedroom floor and clean window louvers after service',
-      afterLabel: 'After: Move-In Ready Floor',
+      id: 'ba-kitchen',
+      category: 'Post-Construction Kitchen',
+      title: 'Luxury Kitchen & Floor Tile Detailing',
+      subtitle:
+        'Paint splatters, grout dust, and construction haze lifted from dark floor tiles, counters, and cabinetry.',
+      beforeSrc: '/assets/images/ba-kitchen-before.jpg',
+      beforeAlt: 'White kitchen floor covered in post-construction dust and paint specks before cleaning',
+      beforeLabel: 'BEFORE',
+      afterSrc: '/assets/images/ba-kitchen-after.jpg',
+      afterAlt: 'Spotless modern white kitchen with rich polished floor tiles and clean island after DR. Q detailing',
+      afterLabel: 'AFTER',
+    },
+    {
+      id: 'ba-hexbath',
+      category: 'Tile & Grout Descaling',
+      title: 'Matte Black Hexagon Floor & Marble Wall Reset',
+      subtitle:
+        'Heavy white builders dust and residue stripped from matte hexagon tiles and marble-veined alcove walls.',
+      beforeSrc: '/assets/images/ba-hexbath-before.jpg',
+      beforeAlt: 'Black hexagon bathroom floor coated in heavy white builders dust before cleaning',
+      beforeLabel: 'BEFORE',
+      afterSrc: '/assets/images/ba-hexbath-after.jpg',
+      afterAlt: 'Crisp matte-black hexagon floor tiles and clean marble-veined walls after DR. Q descaling',
+      afterLabel: 'AFTER',
+    },
+    {
+      id: 'ba-utility',
+      category: 'Deep Stain & Haze Removal',
+      title: 'Terracotta Utility Wash Basin & Floor Restoration',
+      subtitle:
+        'Thick cement haze and construction grime scrubbed clean across terracotta floor tiles, drain, and wall backsplash.',
+      beforeSrc: '/assets/images/ba-utility-before.jpg',
+      beforeAlt: 'Outdoor terracotta tiled wash basin covered in white cement haze and dirt before cleaning',
+      beforeLabel: 'BEFORE',
+      afterSrc: '/assets/images/ba-utility-after.jpg',
+      afterAlt: 'Clean restored terracotta utility wash basin, tap, and floor tiles after DR. Q cleaning',
+      afterLabel: 'AFTER',
     },
   ],
 } as const;

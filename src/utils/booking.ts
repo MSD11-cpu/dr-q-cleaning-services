@@ -26,7 +26,7 @@ export function validateBookingEnquiry(input: BookingEnquiryInput): BookingValid
   }
 
   if (!input.location.trim() || input.location.trim().length < 2) {
-    errors.location = 'Please specify your area in Lagos (e.g. Isolo, Lekki, Ikeja).';
+    errors.location = 'Please enter your location in Lagos (e.g. Isolo, Lekki, Ikeja).';
   }
 
   if (!input.service.trim()) {
@@ -41,7 +41,7 @@ export function validateBookingEnquiry(input: BookingEnquiryInput): BookingValid
 
 export function buildWhatsAppEnquiryMessage(input: BookingEnquiryInput): string {
   const lines = [
-    `Hello DR. Q Cleaning Services, I would like to request a booking enquiry.`,
+    'Hello DR. Q Cleaning & Fumigation Services, I would like to book or enquire about a service.',
     `Name: ${input.fullName.trim()}`,
     `Phone: ${input.phone.trim()}`,
     `Location: ${input.location.trim()}`,
@@ -49,7 +49,7 @@ export function buildWhatsAppEnquiryMessage(input: BookingEnquiryInput): string 
   ];
 
   if (input.propertyNotes.trim()) {
-    lines.push(`Details: ${input.propertyNotes.trim()}`);
+    lines.push(`Notes: ${input.propertyNotes.trim()}`);
   }
 
   return lines.join('\n');
@@ -58,7 +58,7 @@ export function buildWhatsAppEnquiryMessage(input: BookingEnquiryInput): string 
 export function buildWhatsAppUrl(message?: string): string {
   if (!message || !message.trim()) {
     return `${BUSINESS_INFO.whatsappBaseUrl}?text=${encodeURIComponent(
-      'Hello DR. Q Cleaning Services, I would like to book a cleaning or fumigation service.'
+      'Hello DR. Q Cleaning & Fumigation Services, I would like to book a service.'
     )}`;
   }
   return `${BUSINESS_INFO.whatsappBaseUrl}?text=${encodeURIComponent(message)}`;
