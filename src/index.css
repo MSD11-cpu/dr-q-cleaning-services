@@ -68,3 +68,18 @@
 .no-scrollbar::-webkit-scrollbar {
   display: none;
 }
+
+/* Cinematic DR. Q hero typography */
+::selection {
+  background: rgba(143, 183, 245, 0.35);
+  color: #F4F7FC;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

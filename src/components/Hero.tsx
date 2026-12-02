@@ -5,130 +5,136 @@ import { BUSINESS_INFO } from '../data/business';
 import { MEDIA_ASSETS } from '../data/media';
 import { buildWhatsAppUrl } from '../utils/booking';
 
+const headlineLines = [
+  ['A cleaner', 'space.'],
+  ['A better', 'standard.'],
+];
+
 export function Hero() {
   const heroRef = useRef<HTMLElement | null>(null);
 
   useEffect(() => {
-    const mm = gsap.matchMedia();
     const ctx = gsap.context(() => {
-      mm.add('(prefers-reduced-motion: no-preference)', () => {
-        gsap.from('.hero-stagger', {
-          y: 20,
-          opacity: 0,
-          duration: 0.8,
-          stagger: 0.09,
-          ease: 'power3.out',
-          clearProps: 'transform,opacity',
+      const motion = gsap.matchMedia();
+      motion.add('(prefers-reduced-motion: no-preference)', () => {
+        gsap.from('.hero-kicker', {
+          y: 14, opacity: 0, duration: 0.8, ease: 'power3.out', delay: 0.15,
         });
-
-        gsap.from('.hero-plate', {
-          scale: 1.03,
-          opacity: 0,
-          duration: 1,
-          ease: 'power2.out',
-          clearProps: 'transform,opacity',
+        gsap.from('.hero-word', {
+          yPercent: 115, opacity: 0, rotate: 2, duration: 1.05,
+          stagger: 0.11, ease: 'power4.out', delay: 0.25,
+        });
+        gsap.from('.hero-copy, .hero-actions, .hero-contact', {
+          y: 18, opacity: 0, duration: 0.8, stagger: 0.12,
+          ease: 'power3.out', delay: 0.75,
+        });
+        gsap.from('.hero-video-frame', {
+          scale: 1.06, duration: 2.2, ease: 'power2.out',
         });
       });
+      return () => motion.revert();
     }, heroRef);
-
-    return () => {
-      ctx.revert();
-      mm.revert();
-    };
+    return () => ctx.revert();
   }, []);
 
   return (
     <section
       id="top"
       ref={heroRef}
-      className="ambient-illumination-light border-b border-[#B9CBE8]/55 bg-[#F5F7FB] pt-28 pb-20 sm:pt-36 sm:pb-24 lg:pt-40 lg:pb-28"
+      className="relative isolate min-h-[92svh] overflow-hidden bg-[#07111F] pt-32 pb-12 text-[#F4F7FC] sm:pt-36 lg:min-h-[100svh] lg:pt-40"
     >
-      <div className="mx-auto max-w-[1320px] px-5 sm:px-8">
-        <div className="grid grid-cols-1 gap-12 lg:grid-cols-12 lg:items-center lg:gap-14">
-          {/* Left Typographic Composition */}
-          <div className="lg:col-span-6 flex flex-col justify-between gap-10">
-            <div className="space-y-7">
-              {/* Official DR. Q Brand Lockup */}
-              <div className="hero-stagger flex items-center gap-4">
-                <img
-                  src={MEDIA_ASSETS.brand.logo}
-                  alt={MEDIA_ASSETS.brand.logoAlt}
-                  className="h-14 w-14 sm:h-16 sm:w-16 rounded-full object-cover border border-[#B9CBE8] shrink-0"
-                />
-                <div>
-                  <p className="text-[11px] font-semibold tracking-[0.18em] uppercase text-[#173B78]">
-                    Lagos, Nigeria
-                  </p>
-                  <p className="mt-1 font-display text-sm sm:text-base font-semibold text-[#101827]">
-                    {BUSINESS_INFO.brandName}
-                  </p>
-                </div>
-              </div>
+      <div className="hero-video-frame absolute inset-0 -z-20 overflow-hidden">
+        <video
+          className="h-full w-full object-cover object-[50%_42%]"
+          autoPlay
+          muted
+          loop
+          playsInline
+          preload="metadata"
+          poster={MEDIA_ASSETS.hero.mainImage}
+          aria-hidden="true"
+        >
+          <source src="/assets/aistudio/dr-q-hero-background.mp4" type="video/mp4" />
+        </video>
+      </div>
+      <div className="absolute inset-0 -z-10 bg-[linear-gradient(90deg,rgba(5,13,25,0.94)_0%,rgba(5,13,25,0.82)_48%,rgba(5,13,25,0.55)_100%)]" />
+      <div className="absolute inset-0 -z-10 bg-[linear-gradient(0deg,#07111F_0%,transparent_46%,rgba(7,17,31,0.2)_100%)]" />
+      <div className="pointer-events-none absolute -right-32 top-24 -z-10 h-[28rem] w-[28rem] rounded-full bg-[#2456A0]/20 blur-[110px]" />
 
-              <h1 className="hero-stagger font-display text-[clamp(2.6rem,4.9vw,4.55rem)] font-semibold leading-[1.03] tracking-[-0.03em] text-[#101827] [text-wrap:balance]">
-                Precision cleaning &amp; fumigation for Lagos homes.
-              </h1>
-
-              <p className="hero-stagger max-w-lg text-base sm:text-lg leading-relaxed text-[#4A5568]">
-                Deep property resets, sofa extraction, residential care, and move-in handovers
-                executed with quiet discipline and commercial-grade equipment.
+      <div className="mx-auto flex min-h-[calc(92svh-8rem)] max-w-[1320px] flex-col justify-between px-5 sm:px-8 lg:min-h-[calc(100svh-10rem)]">
+        <div className="max-w-5xl">
+          <div className="hero-kicker mb-8 flex items-center gap-3">
+            <img
+              src={MEDIA_ASSETS.brand.logo}
+              alt={MEDIA_ASSETS.brand.logoAlt}
+              className="h-12 w-12 rounded-full border border-white/25 bg-white object-contain p-0.5 sm:h-14 sm:w-14"
+            />
+            <div className="min-w-0">
+              <p className="text-[10px] font-semibold uppercase tracking-[0.24em] text-[#9BBDF2] sm:text-[11px]">
+                Lagos, Nigeria
               </p>
-
-              <div className="hero-stagger flex flex-wrap items-center gap-4 pt-1">
-                <a
-                  href={buildWhatsAppUrl()}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex h-12 items-center gap-2.5 bg-[#173B78] px-7 text-sm font-semibold text-[#F5F7FB] transition-colors duration-200 hover:bg-[#102B59] whitespace-nowrap shrink-0"
-                >
-                  <MessageCircle className="h-4 w-4" aria-hidden="true" />
-                  <span>Book via WhatsApp</span>
-                </a>
-
-                <a
-                  href="#before-after"
-                  className="inline-flex h-12 items-center gap-2 border border-[#B9CBE8] bg-white/65 backdrop-blur-xs px-6 text-sm font-semibold text-[#101827] transition-colors duration-200 hover:bg-white hover:border-[#173B78] whitespace-nowrap shrink-0"
-                >
-                  <span>Explore Services</span>
-                  <ArrowDownRight className="h-4 w-4 text-[#173B78]" aria-hidden="true" />
-                </a>
-              </div>
-            </div>
-
-            {/* Verified Operations Contact Strip */}
-            <div className="hero-stagger flex flex-col gap-2 border-t border-[#B9CBE8]/70 pt-6 sm:flex-row sm:items-center sm:justify-between">
-              <p className="text-xs text-[#4A5568]">{BUSINESS_INFO.address}</p>
-              <a
-                href={BUSINESS_INFO.telHref}
-                className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#173B78] tabular-nums hover:text-[#101827] transition-colors whitespace-nowrap shrink-0"
-              >
-                <Phone className="h-3.5 w-3.5" aria-hidden="true" />
-                <span>{BUSINESS_INFO.phoneDisplay}</span>
-              </a>
+              <p className="mt-1 max-w-[260px] font-display text-xs font-semibold leading-snug text-white sm:max-w-none sm:text-sm">
+                {BUSINESS_INFO.brandName}
+              </p>
             </div>
           </div>
 
-          {/* Right Asymmetrical Architectural Photograph with Soft Silver-Blue Illumination */}
-          <div className="hero-plate lg:col-span-6 relative">
-            <div className="relative overflow-hidden border border-[#B9CBE8]/60 bg-white aspect-[4/4.6] shadow-[0_24px_60px_-28px_rgba(23,59,120,0.22)]">
-              <img
-                src={MEDIA_ASSETS.hero.mainImage}
-                alt={MEDIA_ASSETS.hero.mainAlt}
-                referrerPolicy="no-referrer"
-                className="h-full w-full object-cover object-[50%_55%]"
-              />
+          <p className="hero-kicker mb-5 text-[10px] font-semibold uppercase tracking-[0.28em] text-[#B8CFF5] sm:text-xs">
+            Cleaning · Upholstery · Residential care
+          </p>
 
-              {/* Subtle Translucent Glass Provenance Caption */}
-              <div className="surface-glass-light absolute bottom-4 left-4 right-4 sm:bottom-6 sm:left-6 sm:right-auto sm:max-w-xs px-5 py-3.5">
-                <p className="text-[11px] font-semibold uppercase tracking-[0.14em] text-[#173B78]">
-                  Move-In &amp; Residential Care
-                </p>
-                <p className="mt-0.5 text-xs text-[#101827]">
-                  Isolo, Lekki, Victoria Island, Ikoyi &amp; Ikeja
-                </p>
-              </div>
-            </div>
+          <h1 className="font-display max-w-4xl text-[clamp(3.1rem,8.2vw,7.2rem)] font-semibold leading-[0.96] tracking-[-0.055em] [text-wrap:balance]">
+            {headlineLines.map((line, i) => (
+              <span key={i} className="block overflow-hidden pb-[0.08em]">
+                {line.map((word, j) => (
+                  <span
+                    key={word}
+                    className={`hero-word mr-[0.22em] inline-block ${i === 1 && j === 1 ? 'text-[#8FB7F5]' : 'text-[#F4F7FC]'}`}
+                  >
+                    {word}
+                  </span>
+                ))}
+              </span>
+            ))}
+          </h1>
+
+          <p className="hero-copy mt-7 max-w-xl text-sm leading-7 text-[#D0D9E8] sm:mt-9 sm:text-base sm:leading-8">
+            Deep property resets, sofa and upholstery cleaning, residential care, and move-in
+            cleaning, delivered with care across Lagos.
+          </p>
+
+          <div className="hero-actions mt-8 flex flex-col gap-3 sm:mt-10 sm:flex-row sm:items-center">
+            <a
+              href={buildWhatsAppUrl()}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex h-14 items-center justify-center gap-2.5 rounded-full bg-[#8FB7F5] px-7 text-sm font-semibold text-[#07111F] shadow-[0_10px_35px_rgba(66,119,204,0.2)] transition duration-300 hover:-translate-y-0.5 hover:bg-[#B7D0FA] sm:w-fit"
+            >
+              <MessageCircle className="h-4 w-4" aria-hidden="true" />
+              <span>Book via WhatsApp</span>
+              <ArrowDownRight className="ml-2 h-4 w-4" aria-hidden="true" />
+            </a>
+            <a
+              href="#before-after"
+              className="inline-flex h-14 items-center justify-center gap-2 rounded-full border border-white/30 bg-white/[0.06] px-7 text-sm font-semibold text-white backdrop-blur-md transition duration-300 hover:border-[#9BBDF2]/70 hover:bg-white/10 sm:w-fit"
+            >
+              Explore our work
+              <ArrowDownRight className="h-4 w-4 text-[#9BBDF2]" aria-hidden="true" />
+            </a>
           </div>
+        </div>
+
+        <div className="hero-contact mt-16 flex flex-col gap-4 border-t border-white/20 pt-5 sm:flex-row sm:items-center sm:justify-between">
+          <p className="max-w-md text-xs leading-relaxed text-[#C2CDDE]">
+            {BUSINESS_INFO.address}
+          </p>
+          <a
+            href={BUSINESS_INFO.telHref}
+            className="inline-flex items-center gap-2 text-sm font-semibold text-[#DCE8FA] transition-colors hover:text-[#8FB7F5]"
+          >
+            <Phone className="h-4 w-4 text-[#8FB7F5]" aria-hidden="true" />
+            <span>{BUSINESS_INFO.phoneDisplay}</span>
+          </a>
         </div>
       </div>
     </section>

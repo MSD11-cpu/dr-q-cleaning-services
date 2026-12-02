@@ -33,10 +33,10 @@ export function Navbar() {
   return (
     <>
       <header
-        className={`fixed top-0 left-0 right-0 z-40 transition-all duration-300 bg-[#F5F7FB]/82 backdrop-blur-md ${
+        className={`fixed top-0 left-0 right-0 z-40 transition-all duration-300 bg-[#07111F]/78 backdrop-blur-xl ${
           scrolled
-            ? 'border-b border-[#B9CBE8]/65 shadow-[0_8px_30px_-16px_rgba(16,24,39,0.14)]'
-            : 'border-b border-[#B9CBE8]/30'
+            ? 'border-b border-white/10 shadow-[0_8px_30px_-16px_rgba(0,0,0,0.5)]'
+            : 'border-b border-white/10'
         }`}
       >
         <div className="mx-auto flex max-w-[1320px] items-center justify-between gap-4 px-4 py-3.5 sm:px-8 lg:gap-8">
@@ -48,9 +48,9 @@ export function Navbar() {
             <img
               src={MEDIA_ASSETS.brand.logo}
               alt={MEDIA_ASSETS.brand.logoAlt}
-              className="h-9 w-9 sm:h-10 sm:w-10 rounded-full object-cover border border-[#B9CBE8] shrink-0"
+              className="h-9 w-9 sm:h-10 sm:w-10 rounded-full object-cover border border-white/25 shrink-0"
             />
-            <span className="font-display text-[12.5px] sm:text-sm xl:text-[15px] font-semibold leading-[1.18] tracking-tight text-[#101827] max-w-[215px] sm:max-w-none sm:whitespace-nowrap">
+            <span className="font-display text-[12.5px] sm:text-sm xl:text-[15px] font-semibold leading-[1.18] tracking-tight text-white max-w-[215px] sm:max-w-none sm:whitespace-nowrap">
               {BUSINESS_INFO.brandName}
             </span>
           </a>
@@ -58,13 +58,13 @@ export function Navbar() {
           {/* Zone 2: Refined single-line editorial navigation */}
           <nav
             aria-label="Primary Navigation"
-            className="hidden lg:flex items-center gap-7 text-sm font-medium text-[#101827]/78"
+            className="hidden lg:flex items-center gap-7 text-sm font-medium text-white/80"
           >
             {NAV_LINKS.map((link) => (
               <a
                 key={link.href}
                 href={link.href}
-                className="relative whitespace-nowrap shrink-0 py-1 transition-colors hover:text-[#173B78] after:absolute after:bottom-0 after:left-0 after:h-[1.5px] after:w-0 after:bg-[#173B78] after:transition-all after:duration-200 hover:after:w-full"
+                className="relative whitespace-nowrap shrink-0 py-1 transition-colors hover:text-[#9BBDF2] after:absolute after:bottom-0 after:left-0 after:h-[1.5px] after:w-0 after:bg-[#9BBDF2] after:transition-all after:duration-200 hover:after:w-full"
               >
                 {link.label}
               </a>
@@ -77,7 +77,7 @@ export function Navbar() {
               href={whatsappHref}
               target="_blank"
               rel="noopener noreferrer"
-              className="hidden lg:inline-flex h-10 items-center gap-2 bg-[#173B78] px-5 text-xs font-semibold tracking-wide text-[#F5F7FB] transition-colors duration-200 hover:bg-[#102B59] whitespace-nowrap shrink-0"
+              className="hidden lg:inline-flex h-10 items-center gap-2 bg-[#8FB7F5] px-5 text-xs font-semibold tracking-wide text-[#07111F] transition-colors duration-200 hover:bg-[#B7D0FA] whitespace-nowrap shrink-0"
             >
               <MessageCircle className="h-3.5 w-3.5" aria-hidden="true" />
               <span>Book via WhatsApp</span>
