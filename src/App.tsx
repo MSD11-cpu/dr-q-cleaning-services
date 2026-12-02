@@ -2,6 +2,9 @@ import { Navbar } from './components/Navbar';
 import { Hero } from './components/Hero';
 import { ServicesSection } from './components/ServicesSection';
 import { BeforeAfterSection } from './components/BeforeAfterSection';
+import { SofaUpholsterySection } from './components/SofaUpholsterySection';
+import { ResidentialSection } from './components/ResidentialSection';
+import { MoveInSection } from './components/MoveInSection';
 import { ApproachSection } from './components/ApproachSection';
 import { GallerySection } from './components/GallerySection';
 import { TrustSection } from './components/TrustSection';
@@ -17,6 +20,9 @@ export default function App() {
         <Hero />
         <ServicesSection />
         <BeforeAfterSection />
+        <SofaUpholsterySection />
+        <ResidentialSection />
+        <MoveInSection />
         <ApproachSection />
         <GallerySection />
         <TrustSection />

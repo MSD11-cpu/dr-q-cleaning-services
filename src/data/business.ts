@@ -17,6 +17,9 @@ export const BUSINESS_INFO = {
 export const NAV_LINKS = [
   { label: 'Services', href: '#services' },
   { label: 'Transformations', href: '#before-after' },
+  { label: 'Sofa Care', href: '#upholstery' },
+  { label: 'Home Care', href: '#residential' },
+  { label: 'Move-In', href: '#move-in' },
   { label: 'Approach', href: '#approach' },
   { label: 'Gallery', href: '#gallery' },
   { label: 'Contact', href: '#booking' },

@@ -56,7 +56,7 @@ export function Navbar() {
           {/* Zone 2: 5 concise single-line navigation links */}
           <nav
             aria-label="Primary Navigation"
-            className="hidden lg:flex items-center gap-7 text-sm font-medium text-[#0A0A0C]/80"
+            className="hidden lg:flex items-center gap-5 xl:gap-7 text-sm font-medium text-[#0A0A0C]/80"
           >
             {NAV_LINKS.map((link) => (
               <a
