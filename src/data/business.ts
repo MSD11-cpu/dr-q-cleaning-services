@@ -19,8 +19,71 @@ export const NAV_LINKS = [
   { label: 'Sofa Care', href: '#sofa-cleaning' },
   { label: 'Residential', href: '#residential-cleaning' },
   { label: 'Move-In', href: '#move-in-cleaning' },
+  { label: 'Reviews', href: '#reviews' },
   { label: 'Contact', href: '#booking' },
 ] as const;
+
+/* ---------------------------------------------------------------------------
+ * Google Business Profile reviews.
+ * Source: the DR. Q CLEANING SERVICES listing on Google Maps,
+ * https://maps.app.goo.gl/pX8apuUJLZTB1XVw9 (8 Imoje St, Isolo, Lagos 102214).
+ * Only reviews published on that listing are reproduced here, verbatim.
+ * Five are visible publicly without signing in; the remaining 23 sit behind
+ * the Google sign-in gate. Relative dates are as displayed at capture
+ * (December 2026).
+ * ------------------------------------------------------------------------- */
+export const GOOGLE_REVIEW_SOURCE = {
+  url: 'https://maps.app.goo.gl/pX8apuUJLZTB1XVw9',
+  listingName: 'DR. Q CLEANING SERVICES',
+  rating: 5.0,
+  totalReviews: 28,
+  capturedNote: 'As published on Google, December 2026',
+} as const;
+
+export interface GoogleReview {
+  author: string;
+  stars: number;
+  when: string;
+  text: string;
+}
+
+export const GOOGLE_REVIEWS: GoogleReview[] = [
+  {
+    author: 'William Noah',
+    stars: 5,
+    when: '2 months ago',
+    text:
+      "Awesome experience with the Cleaning Doctor's. They provide onsite Deep Cleaning at my home Yesterday. I'm very impressed with their work. Their professionalism and team work is outstanding. I highly recommend them!",
+  },
+  {
+    author: 'Uche Hart',
+    stars: 5,
+    when: '3 months ago',
+    text:
+      'Very satisfied with the house cleaning service at Jakande Gate, ikotun. They did a thorough job and left the whole house looking clean and fresh. Professional service and highly recommended!',
+  },
+  {
+    author: 'Abasiama Noah',
+    stars: 5,
+    when: '2 weeks ago',
+    text:
+      'Excellent services by the cleaning Doctors. They did deliver and I highly recommend them',
+  },
+  {
+    author: 'Jelili Saka',
+    stars: 5,
+    when: '8 months ago',
+    text:
+      'Doctor Cleansing Services is the best cleaning company in lagos. Their cleaners are friendly and respectful and they also pay attention to details. You should try them out, Cause they always deliver.',
+  },
+  {
+    author: 'monye Kelvin',
+    stars: 5,
+    when: '4 months ago',
+    text:
+      'They are fabulous and did a wonderful job. There customers service is top notch, I highly recommend them',
+  },
+];
 
 export interface ServiceOption {
   id: string;

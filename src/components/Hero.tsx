@@ -83,13 +83,13 @@ export function Hero() {
             Cleaning · Upholstery · Residential care
           </p>
 
-          <h1 className="font-display max-w-4xl text-[#F8FBFF] drop-shadow-[0_3px_18px_rgba(0,0,0,0.5)] text-[clamp(3.1rem,8.2vw,7.2rem)] font-semibold leading-[0.96] tracking-[-0.055em] [text-wrap:balance]">
+          <h1 className="font-display max-w-4xl text-[clamp(3.1rem,8.2vw,7.2rem)] font-semibold leading-[0.96] tracking-[-0.055em] [text-wrap:balance]">
             {headlineLines.map((line, i) => (
               <span key={i} className="block overflow-hidden pb-[0.08em]">
                 {line.map((word, j) => (
                   <span
                     key={word}
-                    className={`hero-word mr-[0.22em] inline-block ${i === 1 && j === 1 ? 'sheen-accent' : ''}`}
+                    className={`hero-word text-sheen mr-[0.22em] inline-block ${i === 1 && j === 1 ? 'sheen-accent' : ''}`}
                   >
                     {word}
                   </span>
@@ -110,7 +110,9 @@ export function Hero() {
               rel="noopener noreferrer"
               className="neon-cta inline-flex h-14 items-center justify-center gap-2.5 rounded-full px-7 text-sm font-semibold text-white transition duration-300 hover:-translate-y-0.5 sm:w-fit"
             >
-              <MessageCircle className="h-4 w-4" aria-hidden="true" />
+              <span className="inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-[#07111F]">
+                <MessageCircle className="h-4 w-4 text-[#25D366]" aria-hidden="true" />
+              </span>
               <span>Book via WhatsApp</span>
               <ArrowDownRight className="ml-2 h-4 w-4" aria-hidden="true" />
             </a>

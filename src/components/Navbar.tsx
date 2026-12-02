@@ -39,7 +39,7 @@ export function Navbar() {
             : 'border-b border-white/10'
         }`}
       >
-        <div className="mx-auto flex max-w-[1320px] items-center justify-between gap-4 px-4 py-3.5 sm:px-8 lg:gap-8">
+        <div className="mx-auto flex max-w-[1320px] items-center justify-between gap-4 px-4 py-3.5 sm:px-6 xl:px-8 lg:gap-6 xl:gap-8">
           {/* Zone 1: Original circular logo + FULL business name, readable at every viewport */}
           <a
             href="#top"
@@ -58,7 +58,7 @@ export function Navbar() {
           {/* Zone 2: Refined single-line editorial navigation */}
           <nav
             aria-label="Primary Navigation"
-            className="hidden lg:flex items-center gap-7 text-sm font-medium text-white/80"
+            className="hidden lg:flex items-center gap-4 xl:gap-7 text-[13px] xl:text-sm font-medium text-white/80"
           >
             {NAV_LINKS.map((link) => (
               <a
@@ -79,7 +79,9 @@ export function Navbar() {
               rel="noopener noreferrer"
               className="neon-cta hidden lg:inline-flex h-10 items-center gap-2 rounded-full px-5 text-xs font-semibold tracking-wide text-white transition duration-300 hover:-translate-y-0.5 whitespace-nowrap shrink-0"
             >
-              <MessageCircle className="h-3.5 w-3.5" aria-hidden="true" />
+              <span className="inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-[#07111F]">
+                <MessageCircle className="h-3 w-3 text-[#25D366]" aria-hidden="true" />
+              </span>
               <span>Book via WhatsApp</span>
             </a>
 
@@ -168,7 +170,9 @@ export function Navbar() {
                 onClick={() => setMobileOpen(false)}
                 className="neon-cta flex h-12 items-center justify-center gap-2 rounded-full px-5 text-sm font-semibold text-white transition duration-300 hover:-translate-y-0.5"
               >
-                <MessageCircle className="h-4 w-4" aria-hidden="true" />
+                <span className="inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-[#07111F]">
+                  <MessageCircle className="h-3.5 w-3.5 text-[#25D366]" aria-hidden="true" />
+                </span>
                 <span>Book via WhatsApp</span>
               </a>
               <a
