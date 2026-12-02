@@ -9,14 +9,14 @@
   --color-silver: #B9CBE8;
   --color-soft-white: #F5F7FB;
   --color-ink: #101827;
-  --color-muted: #4A5568;
+  --color-muted: #A7B7CD;
 }
 
 @layer base {
   html {
     font-family: var(--font-sans);
-    background-color: #F5F7FB;
-    color: #101827;
+    background-color: #07111F;
+    color: #F4F7FC;
   }
 
   h1, h2, h3, h4, .font-display {
@@ -29,7 +29,7 @@
 }
 
 :focus-visible {
-  outline: 2px solid #173B78;
+  outline: 2px solid #8FB7F5;
   outline-offset: 2px;
 }
 
@@ -42,22 +42,28 @@
 }
 
 .surface-glass-dark {
-  background: rgba(16, 24, 39, 0.72);
+  background: rgba(11, 22, 38, 0.72);
   backdrop-filter: blur(14px);
   -webkit-backdrop-filter: blur(14px);
   border: 1px solid rgba(185, 203, 232, 0.22);
 }
 
-.ambient-illumination-light {
+/* Cinematic dark surface wash carried down from the hero */
+.ambient-illumination-deep {
   background-image:
-    radial-gradient(60% 50% at 88% 8%, rgba(185, 203, 232, 0.32) 0%, rgba(245, 247, 251, 0) 70%),
-    radial-gradient(45% 40% at 8% 90%, rgba(23, 59, 120, 0.05) 0%, rgba(245, 247, 251, 0) 72%);
+    radial-gradient(62% 50% at 88% 4%, rgba(36, 86, 160, 0.26) 0%, rgba(7, 17, 31, 0) 72%),
+    radial-gradient(48% 42% at 4% 96%, rgba(23, 59, 120, 0.22) 0%, rgba(7, 17, 31, 0) 74%);
 }
 
-.ambient-illumination-dark {
+.ambient-illumination-deeper {
   background-image:
-    radial-gradient(55% 45% at 85% 6%, rgba(23, 59, 120, 0.48) 0%, rgba(16, 24, 39, 0) 72%),
-    radial-gradient(45% 40% at 10% 85%, rgba(185, 203, 232, 0.08) 0%, rgba(16, 24, 39, 0) 70%);
+    radial-gradient(55% 45% at 12% 2%, rgba(23, 59, 120, 0.3) 0%, rgba(10, 20, 36, 0) 70%),
+    radial-gradient(50% 42% at 94% 92%, rgba(143, 183, 245, 0.07) 0%, rgba(10, 20, 36, 0) 72%);
+}
+
+/* Hairline seam that eases one dark band into the next */
+.seam-fade-top {
+  background-image: linear-gradient(180deg, rgba(7, 17, 31, 0.9) 0%, rgba(7, 17, 31, 0) 100%);
 }
 
 .no-scrollbar {
@@ -82,4 +88,43 @@
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
   }
+}
+
+/* Shiny metal sheen for display text on the dark sections */
+.text-sheen {
+  /* one chrome cycle per line: bright top, steel band through the middle, bright base */
+  background-image: linear-gradient(
+    180deg,
+    #ffffff 0%,
+    #f6faff 12%,
+    #dce9fb 28%,
+    #a8c3e8 46%,
+    #7b9bc9 56%,
+    #b9d0ee 68%,
+    #f2f7ff 86%,
+    #ffffff 100%
+  );
+  background-size: 100% 1em;
+  background-repeat: repeat;
+  background-position: 50% 0%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  -webkit-text-fill-color: transparent;
+  animation: sheen-sweep 9s linear infinite;
+  filter: drop-shadow(0 1px 0 rgba(7, 17, 31, 0.65)) drop-shadow(0 0 24px rgba(143, 183, 245, 0.14));
+}
+
+.sheen-accent {
+  color: #8FB7F5;
+  -webkit-text-fill-color: #8FB7F5;
+}
+
+@keyframes sheen-sweep {
+  0% { background-position: 50% 0; }
+  100% { background-position: 50% 1em; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .text-sheen { animation: none; background-position: 35% 50%; }
 }

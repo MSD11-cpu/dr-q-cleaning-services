@@ -83,13 +83,13 @@ export function Hero() {
             Cleaning · Upholstery · Residential care
           </p>
 
-          <h1 className="font-display max-w-4xl text-[clamp(3.1rem,8.2vw,7.2rem)] font-semibold leading-[0.96] tracking-[-0.055em] [text-wrap:balance]">
+          <h1 className="font-display text-sheen max-w-4xl text-[clamp(3.1rem,8.2vw,7.2rem)] font-semibold leading-[0.96] tracking-[-0.055em] [text-wrap:balance]">
             {headlineLines.map((line, i) => (
               <span key={i} className="block overflow-hidden pb-[0.08em]">
                 {line.map((word, j) => (
                   <span
                     key={word}
-                    className={`hero-word mr-[0.22em] inline-block ${i === 1 && j === 1 ? 'text-[#8FB7F5]' : 'text-[#F4F7FC]'}`}
+                    className={`hero-word mr-[0.22em] inline-block ${i === 1 && j === 1 ? 'sheen-accent' : ''}`}
                   >
                     {word}
                   </span>

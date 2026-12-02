@@ -120,11 +120,9 @@ export function EditorialGalleryTrack({
   };
 
   const borderStyle =
-    tone === 'royal' ? 'border-[#B9CBE8]/35' : 'border-[#B9CBE8]/65';
-  const titleText =
-    tone === 'royal' ? 'text-[#F5F7FB]' : 'text-[#101827]';
-  const subText =
-    tone === 'royal' ? 'text-[#B9CBE8]/80' : 'text-[#4A5568]';
+    tone === 'royal' ? 'border-[#B9CBE8]/30' : 'border-[#B9CBE8]/15';
+  const titleText = 'text-[#F4F7FC]';
+  const subText = tone === 'royal' ? 'text-[#C3D1E4]/85' : 'text-[#8CA0BC]';
 
   return (
     <div className="relative">
@@ -159,7 +157,7 @@ export function EditorialGalleryTrack({
                   onOpenSlide(idx);
                 }}
                 aria-label={`Expand photograph ${slide.index}: ${slide.title}`}
-                className={`group relative block w-full overflow-hidden border ${borderStyle} bg-[#101827]/5 text-left`}
+                className={`group relative block w-full overflow-hidden border ${borderStyle} bg-white/[0.03] text-left`}
               >
                 <div className={`${aspectClass} w-full overflow-hidden`}>
                   <img
@@ -179,8 +177,8 @@ export function EditorialGalleryTrack({
                   aria-hidden="true"
                   className={`absolute top-4 right-4 inline-flex h-9 w-9 items-center justify-center border transition-all duration-200 ${
                     tone === 'royal'
-                      ? 'border-[#B9CBE8]/40 bg-[#101827]/70 text-[#F5F7FB] group-hover:bg-[#F5F7FB] group-hover:text-[#101827]'
-                      : 'border-[#B9CBE8]/70 bg-[#F5F7FB]/85 text-[#101827] group-hover:bg-[#173B78] group-hover:text-[#F5F7FB]'
+                      ? 'border-[#B9CBE8]/40 bg-[#07111F]/70 text-[#F4F7FC] group-hover:bg-[#8FB7F5] group-hover:text-[#07111F]'
+                      : 'border-[#B9CBE8]/30 bg-[#07111F]/70 text-[#F4F7FC] group-hover:bg-[#8FB7F5] group-hover:text-[#07111F]'
                   } backdrop-blur-xs`}
                 >
                   <Expand className="h-4 w-4" />
@@ -188,18 +186,18 @@ export function EditorialGalleryTrack({
 
                 {/* Optional Glass Overlay Caption inside Active Frame */}
                 {overlayCaption && isCurrent && (
-                  <div className="surface-glass-light absolute bottom-4 left-4 right-4 sm:bottom-5 sm:left-5 sm:right-auto sm:max-w-md px-5 py-3.5 transition-opacity duration-300">
-                    <p className="text-[11px] font-semibold uppercase tracking-[0.14em] text-[#173B78] tabular-nums">
+                  <div className="surface-glass-dark absolute bottom-4 left-4 right-4 sm:bottom-5 sm:left-5 sm:right-auto sm:max-w-md px-5 py-3.5 transition-opacity duration-300">
+                    <p className="text-[11px] font-semibold uppercase tracking-[0.14em] text-[#8FB7F5] tabular-nums">
                       {slide.index} &middot; {slide.title}
                     </p>
-                    <p className="mt-0.5 text-xs text-[#101827]">{slide.caption}</p>
+                    <p className="mt-0.5 text-xs text-[#E8EEF7]">{slide.caption}</p>
                   </div>
                 )}
               </button>
 
               {/* Standard Editorial Caption Below Image when overlayCaption is false */}
               {!overlayCaption && (
-                <div className="mt-4 flex items-baseline justify-between gap-4 border-t border-[#B9CBE8]/45 pt-3">
+                <div className="mt-4 flex items-baseline justify-between gap-4 border-t border-[#B9CBE8]/15 pt-3">
                   <div>
                     <p className={`font-display text-base sm:text-lg font-semibold ${titleText}`}>
                       {slide.title}
@@ -207,9 +205,8 @@ export function EditorialGalleryTrack({
                     <p className={`mt-0.5 text-xs sm:text-sm ${subText}`}>{slide.caption}</p>
                   </div>
                   <span
-                    className={`text-xs font-semibold tabular-nums shrink-0 ${
-                      tone === 'royal' ? 'text-[#B9CBE8]' : 'text-[#173B78]'
-                    }`}
+                    className="text-xs font-semibold tabular-nums shrink-0 text-[#8FB7F5]"
+
                   >
                     {slide.index}
                   </span>

@@ -78,20 +78,20 @@ export function BeforeAfterExperience() {
   return (
     <section
       id="before-after"
-      className="scroll-mt-20 ambient-illumination-dark bg-[#101827] text-[#F5F7FB] py-24 sm:py-32"
+      className="scroll-mt-20 ambient-illumination-dark bg-[#0B1626] text-[#F4F7FC] py-24 sm:py-32"
     >
       <div className="mx-auto max-w-[1320px] px-5 sm:px-8">
         {/* Top Editorial Heading */}
         <div className="flex flex-col gap-5 border-b border-[#B9CBE8]/20 pb-10 lg:flex-row lg:items-end lg:justify-between">
           <div>
-            <p className="text-[11px] font-semibold tracking-[0.18em] uppercase text-[#B9CBE8]">
+            <p className="text-[11px] font-semibold tracking-[0.18em] uppercase text-[#8FB7F5]">
               {SERVICE_EXPERIENCE_COPY.beforeAfter.eyebrow}
             </p>
-            <h2 className="mt-3 font-display text-[clamp(2rem,3.8vw,3.35rem)] font-semibold leading-[1.06] tracking-[-0.025em] text-[#F5F7FB] [text-wrap:balance]">
+            <h2 className="mt-3 font-display text-sheen text-[clamp(2rem,3.8vw,3.35rem)] font-semibold leading-[1.06] tracking-[-0.025em] [text-wrap:balance]">
               {SERVICE_EXPERIENCE_COPY.beforeAfter.title}
             </h2>
           </div>
-          <p className="max-w-md text-sm sm:text-base leading-relaxed text-[#B9CBE8]/80">
+          <p className="max-w-md text-sm sm:text-base leading-relaxed text-[#A7B7CD]">
             {SERVICE_EXPERIENCE_COPY.beforeAfter.description}
           </p>
         </div>
@@ -303,7 +303,7 @@ export function BeforeAfterExperience() {
                 )}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex h-12 w-full items-center justify-center gap-2.5 bg-[#173B78] border border-[#B9CBE8]/35 px-6 text-sm font-semibold text-[#F5F7FB] transition-colors hover:bg-[#1E4A96] whitespace-nowrap"
+                className="inline-flex h-12 w-full items-center justify-center gap-2.5 bg-[#8FB7F5] px-6 text-sm font-semibold text-[#07111F] shadow-[0_10px_35px_rgba(66,119,204,0.18)] transition duration-300 hover:-translate-y-0.5 hover:bg-[#B7D0FA] whitespace-nowrap"
               >
                 <MessageCircle className="h-4 w-4" aria-hidden="true" />
                 <span>Book Property Transformation</span>

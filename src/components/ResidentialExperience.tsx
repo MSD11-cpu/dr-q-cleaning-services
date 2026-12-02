@@ -17,19 +17,19 @@ export function ResidentialExperience() {
   return (
     <section
       id="residential-cleaning"
-      className="scroll-mt-20 border-b border-[#B9CBE8]/55 bg-white py-24 sm:py-32"
+      className="relative scroll-mt-20 ambient-illumination-deep border-t border-[#B9CBE8]/10 bg-[#07111F] text-[#F4F7FC] py-24 sm:py-32"
     >
       <div className="mx-auto max-w-[1320px] px-5 sm:px-8">
         {/* Widescreen Editorial Top Row */}
-        <div className="flex flex-col gap-6 border-b border-[#B9CBE8]/70 pb-10 lg:flex-row lg:items-end lg:justify-between">
+        <div className="flex flex-col gap-6 border-b border-[#B9CBE8]/15 pb-10 lg:flex-row lg:items-end lg:justify-between">
           <div className="max-w-2xl">
-            <p className="text-[11px] font-semibold tracking-[0.18em] uppercase text-[#173B78]">
+            <p className="text-[11px] font-semibold tracking-[0.18em] uppercase text-[#8FB7F5]">
               {SERVICE_EXPERIENCE_COPY.residential.eyebrow}
             </p>
-            <h2 className="mt-3 font-display text-[clamp(2rem,3.8vw,3.35rem)] font-semibold leading-[1.06] tracking-[-0.025em] text-[#101827] [text-wrap:balance]">
+            <h2 className="mt-3 font-display text-sheen text-[clamp(2rem,3.8vw,3.35rem)] font-semibold leading-[1.06] tracking-[-0.025em] [text-wrap:balance]">
               {SERVICE_EXPERIENCE_COPY.residential.title}
             </h2>
-            <p className="mt-4 max-w-xl text-sm sm:text-base leading-relaxed text-[#4A5568]">
+            <p className="mt-4 max-w-xl text-sm sm:text-base leading-relaxed text-[#A7B7CD]">
               {SERVICE_EXPERIENCE_COPY.residential.description}
             </p>
           </div>
@@ -40,7 +40,7 @@ export function ResidentialExperience() {
             )}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex h-12 items-center justify-center gap-2.5 bg-[#173B78] px-7 text-sm font-semibold text-[#F5F7FB] transition-colors hover:bg-[#102B59] whitespace-nowrap shrink-0 self-start lg:self-end"
+            className="inline-flex h-12 items-center justify-center gap-2.5 bg-[#8FB7F5] px-7 text-sm font-semibold text-[#07111F] shadow-[0_10px_35px_rgba(66,119,204,0.18)] transition duration-300 hover:-translate-y-0.5 hover:bg-[#B7D0FA] whitespace-nowrap shrink-0 self-start lg:self-end"
           >
             <MessageCircle className="h-4 w-4" aria-hidden="true" />
             <span>Book Home Cleaning</span>
@@ -61,7 +61,7 @@ export function ResidentialExperience() {
         </div>
 
         {/* Clean Bottom Architectural Rail: Numbered Index + Progress Track + Prev/Next */}
-        <div className="mt-8 flex flex-col gap-4 border-t border-[#B9CBE8]/65 pt-6 sm:flex-row sm:items-center sm:justify-between">
+        <div className="mt-8 flex flex-col gap-4 border-t border-[#B9CBE8]/15 pt-6 sm:flex-row sm:items-center sm:justify-between">
           <div className="flex items-center gap-2">
             {slides.map((slide, idx) => (
               <button
@@ -71,8 +71,8 @@ export function ResidentialExperience() {
                 aria-label={`Show residential photograph ${slide.index}`}
                 className={`h-9 px-3 text-xs font-semibold tabular-nums transition-colors ${
                   idx === activeIdx
-                    ? 'bg-[#173B78] text-[#F5F7FB]'
-                    : 'border border-[#B9CBE8] bg-[#F5F7FB] text-[#101827] hover:border-[#173B78]'
+                    ? 'bg-[#8FB7F5] text-[#07111F]'
+                    : 'border border-[#B9CBE8]/25 bg-white/[0.04] text-[#C3D1E4] hover:border-[#8FB7F5]/60 hover:text-[#F4F7FC]'
                 }`}
               >
                 {slide.index}
@@ -81,16 +81,16 @@ export function ResidentialExperience() {
           </div>
 
           <div className="hidden sm:block flex-1 max-w-md mx-6">
-            <div className="h-[2px] w-full bg-[#B9CBE8]/45 overflow-hidden">
+            <div className="h-[2px] w-full bg-[#B9CBE8]/15 overflow-hidden">
               <div
-                className="h-full bg-[#173B78] transition-all duration-300"
+                className="h-full bg-[#8FB7F5] transition-all duration-300"
                 style={{ width: `${progressPct}%` }}
               />
             </div>
           </div>
 
           <div className="flex items-center justify-between sm:justify-end gap-4">
-            <span className="text-xs font-medium text-[#4A5568] tabular-nums">
+            <span className="text-xs font-medium text-[#8CA0BC] tabular-nums">
               {slides[activeIdx].index} / 0{slides.length}
             </span>
             <div className="flex items-center gap-2">
@@ -98,7 +98,7 @@ export function ResidentialExperience() {
                 type="button"
                 onClick={() => setActiveIdx(wrapSlideIndex(activeIdx - 1, slides.length))}
                 aria-label="Previous residential photograph"
-                className="inline-flex h-10 w-10 items-center justify-center border border-[#B9CBE8] bg-[#F5F7FB] text-[#101827] transition-colors hover:bg-[#173B78] hover:text-[#F5F7FB]"
+                className="inline-flex h-10 w-10 items-center justify-center border border-[#B9CBE8]/25 bg-white/[0.04] text-[#D7E0EE] transition-colors hover:border-[#8FB7F5] hover:bg-[#173B78]/40 hover:text-white"
               >
                 <ChevronLeft className="h-4 w-4" aria-hidden="true" />
               </button>
@@ -106,7 +106,7 @@ export function ResidentialExperience() {
                 type="button"
                 onClick={() => setActiveIdx(wrapSlideIndex(activeIdx + 1, slides.length))}
                 aria-label="Next residential photograph"
-                className="inline-flex h-10 w-10 items-center justify-center border border-[#B9CBE8] bg-[#F5F7FB] text-[#101827] transition-colors hover:bg-[#173B78] hover:text-[#F5F7FB]"
+                className="inline-flex h-10 w-10 items-center justify-center border border-[#B9CBE8]/25 bg-white/[0.04] text-[#D7E0EE] transition-colors hover:border-[#8FB7F5] hover:bg-[#173B78]/40 hover:text-white"
               >
                 <ChevronRight className="h-4 w-4" aria-hidden="true" />
               </button>

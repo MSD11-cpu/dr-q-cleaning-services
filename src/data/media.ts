@@ -187,8 +187,9 @@ export const MEDIA_ASSETS = {
     },
   ] satisfies GallerySlide[],
   whyDrQ: {
-    crewImage: '/assets/images/team-drq-uniform.jpg',
+    crewImage: '/assets/images/clean-lobby-lagos.jpg',
     crewAlt:
-      'DR. Q Cleaning & Fumigation Services specialist in branded royal blue uniform on site in Lagos',
+      'Clean marble-floored lobby lounge with reception counter, bar stools and seating finished by DR. Q Cleaning & Fumigation Services in Lagos',
+    crewCaption: 'Polished lobby interior, finished and handed over in Lagos.',
   },
 } as const;

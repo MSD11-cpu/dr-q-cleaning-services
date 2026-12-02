@@ -89,7 +89,7 @@ export function Navbar() {
               aria-label="Open navigation menu"
               aria-expanded={mobileOpen}
               aria-controls="mobile-navigation-drawer"
-              className="inline-flex lg:hidden items-center justify-center h-10 w-10 border border-[#B9CBE8] bg-white/60 text-[#101827] transition-colors hover:bg-white"
+              className="inline-flex lg:hidden items-center justify-center h-10 w-10 border border-[#B9CBE8]/30 bg-white/[0.06] text-[#F4F7FC] transition-colors hover:border-[#8FB7F5] hover:bg-white/[0.12]"
             >
               <Menu className="h-5 w-5" aria-hidden="true" />
             </button>
@@ -166,7 +166,7 @@ export function Navbar() {
                 target="_blank"
                 rel="noopener noreferrer"
                 onClick={() => setMobileOpen(false)}
-                className="flex h-12 items-center justify-center gap-2 bg-[#173B78] px-5 text-sm font-semibold text-[#F5F7FB] hover:bg-[#102B59] transition-colors"
+                className="flex h-12 items-center justify-center gap-2 bg-[#8FB7F5] px-5 text-sm font-semibold text-[#07111F] hover:bg-[#B7D0FA] transition-colors"
               >
                 <MessageCircle className="h-4 w-4" aria-hidden="true" />
                 <span>Book via WhatsApp</span>

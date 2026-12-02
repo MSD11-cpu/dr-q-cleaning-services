@@ -5,7 +5,7 @@ import { buildWhatsAppUrl } from '../utils/booking';
 
 export function Footer() {
   return (
-    <footer className="ambient-illumination-dark bg-[#101827] text-[#F5F7FB]">
+    <footer className="ambient-illumination-dark border-t border-[#B9CBE8]/10 bg-[#0A1424] text-[#F4F7FC]">
       <div className="mx-auto max-w-[1320px] px-5 py-20 sm:px-8 sm:py-24">
         <div className="flex flex-col gap-10 border-b border-[#B9CBE8]/20 pb-14 lg:flex-row lg:items-end lg:justify-between">
           <div className="flex items-start gap-5 max-w-2xl">
@@ -15,10 +15,10 @@ export function Footer() {
               className="h-14 w-14 rounded-full object-cover border border-[#B9CBE8]/35 shrink-0"
             />
             <div>
-              <p className="text-[11px] font-semibold tracking-[0.18em] uppercase text-[#B9CBE8]">
+              <p className="text-[11px] font-semibold tracking-[0.18em] uppercase text-[#8FB7F5]">
                 {BUSINESS_INFO.brandName}
               </p>
-              <h2 className="mt-2 font-display text-[clamp(1.75rem,3.4vw,2.75rem)] font-semibold leading-[1.08] tracking-tight text-[#F5F7FB]">
+              <h2 className="mt-2 font-display text-sheen text-[clamp(1.75rem,3.4vw,2.75rem)] font-semibold leading-[1.08] tracking-tight">
                 {BUSINESS_INFO.spokenMotto}
               </h2>
             </div>
@@ -29,7 +29,7 @@ export function Footer() {
               href={buildWhatsAppUrl()}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex h-12 items-center gap-2.5 bg-[#173B78] border border-[#B9CBE8]/30 px-6 text-sm font-semibold text-[#F5F7FB] transition-colors hover:bg-[#1E4A96] whitespace-nowrap shrink-0"
+              className="inline-flex h-12 items-center gap-2.5 bg-[#8FB7F5] px-6 text-sm font-semibold text-[#07111F] transition-colors hover:bg-[#B7D0FA] whitespace-nowrap shrink-0"
             >
               <MessageCircle className="h-4 w-4" aria-hidden="true" />
               <span>Book via WhatsApp</span>
@@ -37,7 +37,7 @@ export function Footer() {
 
             <a
               href={BUSINESS_INFO.telHref}
-              className="inline-flex h-12 items-center gap-2 border border-[#B9CBE8]/30 px-5 text-sm font-semibold text-[#F5F7FB] transition-colors hover:bg-[#F5F7FB] hover:text-[#101827] whitespace-nowrap shrink-0 tabular-nums"
+              className="inline-flex h-12 items-center gap-2 border border-[#B9CBE8]/25 bg-white/[0.05] px-5 text-sm font-semibold text-[#F4F7FC] transition-colors hover:border-[#8FB7F5] hover:bg-white/[0.1] whitespace-nowrap shrink-0 tabular-nums"
             >
               <Phone className="h-4 w-4" aria-hidden="true" />
               <span>{BUSINESS_INFO.phoneDisplay}</span>
@@ -47,7 +47,7 @@ export function Footer() {
 
         <div className="mt-12 grid grid-cols-1 gap-10 md:grid-cols-12">
           <div className="md:col-span-5">
-            <p className="max-w-sm text-sm leading-relaxed text-[#B9CBE8]/75">
+            <p className="max-w-sm text-sm leading-relaxed text-[#A7B7CD]">
               Residential cleaning, move-in handovers, sofa and upholstery extraction,
               post-construction finishing, and targeted fumigation across Lagos.
             </p>
