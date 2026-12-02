@@ -7,6 +7,7 @@ import { MoveInExperience } from './components/MoveInExperience';
 import { WhyDrQSection } from './components/WhyDrQSection';
 import { BookingSection } from './components/BookingSection';
 import { Footer } from './components/Footer';
+import { FloatingWhatsApp } from './components/FloatingWhatsApp';
 
 export default function App() {
   return (
@@ -22,6 +23,7 @@ export default function App() {
         <BookingSection />
       </main>
       <Footer />
+      <FloatingWhatsApp />
     </div>
   );
 }

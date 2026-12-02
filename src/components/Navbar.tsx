@@ -77,7 +77,7 @@ export function Navbar() {
               href={whatsappHref}
               target="_blank"
               rel="noopener noreferrer"
-              className="hidden lg:inline-flex h-10 items-center gap-2 bg-[#8FB7F5] px-5 text-xs font-semibold tracking-wide text-[#07111F] transition-colors duration-200 hover:bg-[#B7D0FA] whitespace-nowrap shrink-0"
+              className="neon-cta hidden lg:inline-flex h-10 items-center gap-2 rounded-full px-5 text-xs font-semibold tracking-wide text-white transition duration-300 hover:-translate-y-0.5 whitespace-nowrap shrink-0"
             >
               <MessageCircle className="h-3.5 w-3.5" aria-hidden="true" />
               <span>Book via WhatsApp</span>
@@ -166,7 +166,7 @@ export function Navbar() {
                 target="_blank"
                 rel="noopener noreferrer"
                 onClick={() => setMobileOpen(false)}
-                className="flex h-12 items-center justify-center gap-2 bg-[#8FB7F5] px-5 text-sm font-semibold text-[#07111F] hover:bg-[#B7D0FA] transition-colors"
+                className="neon-cta flex h-12 items-center justify-center gap-2 rounded-full px-5 text-sm font-semibold text-white transition duration-300 hover:-translate-y-0.5"
               >
                 <MessageCircle className="h-4 w-4" aria-hidden="true" />
                 <span>Book via WhatsApp</span>

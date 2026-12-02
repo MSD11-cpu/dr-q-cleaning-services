@@ -59,7 +59,7 @@ export function Hero() {
       </div>
       <div className="absolute inset-0 -z-10 bg-[linear-gradient(90deg,rgba(5,13,25,0.94)_0%,rgba(5,13,25,0.82)_48%,rgba(5,13,25,0.55)_100%)]" />
       <div className="absolute inset-0 -z-10 bg-[linear-gradient(0deg,#07111F_0%,transparent_46%,rgba(7,17,31,0.2)_100%)]" />
-      <div className="pointer-events-none absolute -right-32 top-24 -z-10 h-[28rem] w-[28rem] rounded-full bg-[#2456A0]/20 blur-[110px]" />
+      <div className="hero-glow-line pointer-events-none absolute -right-32 top-24 -z-10 h-[28rem] w-[28rem] rounded-full bg-[#2456A0]/20 blur-[110px]" />
 
       <div className="mx-auto flex min-h-[calc(92svh-8rem)] max-w-[1320px] flex-col justify-between px-5 sm:px-8 lg:min-h-[calc(100svh-10rem)]">
         <div className="max-w-5xl">
@@ -83,7 +83,7 @@ export function Hero() {
             Cleaning · Upholstery · Residential care
           </p>
 
-          <h1 className="font-display text-sheen max-w-4xl text-[clamp(3.1rem,8.2vw,7.2rem)] font-semibold leading-[0.96] tracking-[-0.055em] [text-wrap:balance]">
+          <h1 className="reference-title font-display text-sheen max-w-4xl text-[clamp(3.1rem,8.2vw,7.2rem)] font-extrabold leading-[0.96] tracking-[-0.055em] [text-wrap:balance]">
             {headlineLines.map((line, i) => (
               <span key={i} className="block overflow-hidden pb-[0.08em]">
                 {line.map((word, j) => (
@@ -108,7 +108,7 @@ export function Hero() {
               href={buildWhatsAppUrl()}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex h-14 items-center justify-center gap-2.5 rounded-full bg-[#8FB7F5] px-7 text-sm font-semibold text-[#07111F] shadow-[0_10px_35px_rgba(66,119,204,0.2)] transition duration-300 hover:-translate-y-0.5 hover:bg-[#B7D0FA] sm:w-fit"
+              className="neon-cta inline-flex h-14 items-center justify-center gap-2.5 rounded-full px-7 text-sm font-semibold text-white transition duration-300 hover:-translate-y-0.5 sm:w-fit"
             >
               <MessageCircle className="h-4 w-4" aria-hidden="true" />
               <span>Book via WhatsApp</span>
