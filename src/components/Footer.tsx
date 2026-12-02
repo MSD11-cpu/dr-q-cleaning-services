@@ -1,36 +1,35 @@
-import { ArrowUpRight, MapPin, MessageCircle, Phone } from 'lucide-react';
+import { ArrowUpRight, MessageCircle, Phone } from 'lucide-react';
 import { BUSINESS_INFO, NAV_LINKS } from '../data/business';
 import { MEDIA_ASSETS } from '../data/media';
 import { buildWhatsAppUrl } from '../utils/booking';
 
 export function Footer() {
   return (
-    <footer className="bg-[#0A0A0C] text-white">
-      <div className="mx-auto max-w-[1280px] px-5 py-16 sm:px-8 sm:py-20">
-        {/* Prominent Footer Conversion & Brand Banner */}
-        <div className="flex flex-col gap-8 border-b border-white/15 pb-12 lg:flex-row lg:items-end lg:justify-between">
+    <footer className="ambient-illumination-dark bg-[#101827] text-[#F5F7FB]">
+      <div className="mx-auto max-w-[1320px] px-5 py-20 sm:px-8 sm:py-24">
+        <div className="flex flex-col gap-10 border-b border-[#B9CBE8]/20 pb-14 lg:flex-row lg:items-end lg:justify-between">
           <div className="flex items-start gap-5 max-w-2xl">
             <img
               src={MEDIA_ASSETS.brand.logo}
               alt={MEDIA_ASSETS.brand.logoAlt}
-              className="h-16 w-16 rounded-full object-cover border border-white/25 shrink-0"
+              className="h-14 w-14 rounded-full object-cover border border-[#B9CBE8]/35 shrink-0"
             />
             <div>
-              <p className="text-xs font-semibold tracking-[0.14em] uppercase text-[#6694FF]">
+              <p className="text-[11px] font-semibold tracking-[0.18em] uppercase text-[#B9CBE8]">
                 {BUSINESS_INFO.brandName}
               </p>
-              <h2 className="mt-2 font-display text-[clamp(1.75rem,3.4vw,2.75rem)] font-bold leading-[1.08] tracking-tight text-white">
-                Book cleaning or fumigation across Lagos today.
+              <h2 className="mt-2 font-display text-[clamp(1.75rem,3.4vw,2.75rem)] font-semibold leading-[1.08] tracking-tight text-[#F5F7FB]">
+                {BUSINESS_INFO.spokenMotto}
               </h2>
             </div>
           </div>
 
-          <div className="flex flex-wrap items-center gap-3">
+          <div className="flex flex-wrap items-center gap-3.5">
             <a
               href={buildWhatsAppUrl()}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex h-12 items-center gap-2.5 bg-[#0049FC] px-6 text-sm font-semibold text-white transition-colors hover:bg-[#0039CC] whitespace-nowrap shrink-0"
+              className="inline-flex h-12 items-center gap-2.5 bg-[#173B78] border border-[#B9CBE8]/30 px-6 text-sm font-semibold text-[#F5F7FB] transition-colors hover:bg-[#1E4A96] whitespace-nowrap shrink-0"
             >
               <MessageCircle className="h-4 w-4" aria-hidden="true" />
               <span>Book via WhatsApp</span>
@@ -38,7 +37,7 @@ export function Footer() {
 
             <a
               href={BUSINESS_INFO.telHref}
-              className="inline-flex h-12 items-center gap-2 border border-white/25 px-5 text-sm font-semibold text-white transition-colors hover:bg-white hover:text-[#0A0A0C] whitespace-nowrap shrink-0 tabular-nums"
+              className="inline-flex h-12 items-center gap-2 border border-[#B9CBE8]/30 px-5 text-sm font-semibold text-[#F5F7FB] transition-colors hover:bg-[#F5F7FB] hover:text-[#101827] whitespace-nowrap shrink-0 tabular-nums"
             >
               <Phone className="h-4 w-4" aria-hidden="true" />
               <span>{BUSINESS_INFO.phoneDisplay}</span>
@@ -46,29 +45,24 @@ export function Footer() {
           </div>
         </div>
 
-        {/* Footer Directory */}
         <div className="mt-12 grid grid-cols-1 gap-10 md:grid-cols-12">
-          <div className="md:col-span-5 space-y-3">
-            <p className="font-display text-xl font-bold text-white">
-              {BUSINESS_INFO.brandName}
-            </p>
-            <p className="max-w-sm text-sm leading-relaxed text-white/70">
-              Residential cleaning, move-in cleaning, sofa and upholstery extraction,
-              post-construction finishing, window detailing, and targeted fumigation in Lagos,
-              Nigeria.
+          <div className="md:col-span-5">
+            <p className="max-w-sm text-sm leading-relaxed text-[#B9CBE8]/75">
+              Residential cleaning, move-in handovers, sofa and upholstery extraction,
+              post-construction finishing, and targeted fumigation across Lagos.
             </p>
           </div>
 
           <div className="md:col-span-3 space-y-3">
-            <p className="text-xs font-semibold uppercase tracking-wider text-[#6694FF]">
-              Sections
+            <p className="text-xs font-semibold uppercase tracking-wider text-[#B9CBE8]">
+              Navigation
             </p>
-            <ul className="space-y-2 text-sm text-white/75">
+            <ul className="space-y-2.5 text-sm text-[#F5F7FB]/80">
               {NAV_LINKS.map((link) => (
                 <li key={link.href}>
                   <a
                     href={link.href}
-                    className="transition-colors hover:text-white underline-offset-4 hover:underline"
+                    className="transition-colors hover:text-[#B9CBE8] underline-offset-4 hover:underline"
                   >
                     {link.label}
                   </a>
@@ -78,16 +72,13 @@ export function Footer() {
           </div>
 
           <div className="md:col-span-4 space-y-3">
-            <p className="text-xs font-semibold uppercase tracking-wider text-[#6694FF]">
-              Contact Information
+            <p className="text-xs font-semibold uppercase tracking-wider text-[#B9CBE8]">
+              Lagos Operations
             </p>
-            <div className="space-y-2.5 text-sm text-white/75">
-              <p className="flex items-start gap-2">
-                <MapPin className="mt-1 h-4 w-4 shrink-0 text-[#0049FC]" aria-hidden="true" />
-                <span>{BUSINESS_INFO.address}</span>
-              </p>
+            <div className="space-y-2.5 text-sm text-[#F5F7FB]/80">
+              <p>{BUSINESS_INFO.address}</p>
               <p className="tabular-nums">
-                <a href={BUSINESS_INFO.telHref} className="hover:text-white">
+                <a href={BUSINESS_INFO.telHref} className="hover:text-[#B9CBE8]">
                   {BUSINESS_INFO.phoneDisplay}
                 </a>
               </p>
@@ -96,7 +87,7 @@ export function Footer() {
                   href={BUSINESS_INFO.googleMapsUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1 text-white hover:text-[#6694FF] underline-offset-4 hover:underline"
+                  className="inline-flex items-center gap-1 text-[#F5F7FB] hover:text-[#B9CBE8] underline-offset-4 hover:underline"
                 >
                   <span>View on Google Maps</span>
                   <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
@@ -106,7 +97,7 @@ export function Footer() {
           </div>
         </div>
 
-        <div className="mt-12 flex flex-col gap-3 border-t border-white/10 pt-6 text-xs text-white/55 sm:flex-row sm:items-center sm:justify-between">
+        <div className="mt-14 flex flex-col gap-3 border-t border-[#B9CBE8]/15 pt-6 text-xs text-[#B9CBE8]/60 sm:flex-row sm:items-center sm:justify-between">
           <p>&copy; {new Date().getFullYear()} {BUSINESS_INFO.brandName}. All rights reserved.</p>
           <p>Lagos, Nigeria</p>
         </div>

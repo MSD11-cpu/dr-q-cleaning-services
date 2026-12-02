@@ -4,18 +4,19 @@
   --font-display: "Outfit", -apple-system, BlinkMacSystemFont, sans-serif;
   --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
 
-  --color-royal: #0049FC;
-  --color-royal-dark: #0039CC;
-  --color-obsidian: #0A0A0C;
-  --color-surface: #F4F6FA;
-  --color-muted: #4E5664;
+  --color-royal: #173B78;
+  --color-royal-deep: #102B59;
+  --color-silver: #B9CBE8;
+  --color-soft-white: #F5F7FB;
+  --color-ink: #101827;
+  --color-muted: #4A5568;
 }
 
 @layer base {
   html {
     font-family: var(--font-sans);
-    background-color: #FFFFFF;
-    color: #0A0A0C;
+    background-color: #F5F7FB;
+    color: #101827;
   }
 
   h1, h2, h3, h4, .font-display {
@@ -28,31 +29,42 @@
 }
 
 :focus-visible {
-  outline: 2px solid #0049FC;
+  outline: 2px solid #173B78;
   outline-offset: 2px;
 }
 
-input[type="range"].ba-slider {
-  -webkit-appearance: none;
-  appearance: none;
-  background: transparent;
+/* Soft silver-blue light surface illumination utility */
+.surface-glass-light {
+  background: rgba(255, 255, 255, 0.72);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid rgba(185, 203, 232, 0.55);
 }
 
-input[type="range"].ba-slider::-webkit-slider-thumb {
-  -webkit-appearance: none;
-  appearance: none;
-  width: 44px;
-  height: 44px;
-  border-radius: 9999px;
-  background: transparent;
-  cursor: ew-resize;
+.surface-glass-dark {
+  background: rgba(16, 24, 39, 0.72);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid rgba(185, 203, 232, 0.22);
 }
 
-input[type="range"].ba-slider::-moz-range-thumb {
-  width: 44px;
-  height: 44px;
-  border-radius: 9999px;
-  background: transparent;
-  border: none;
-  cursor: ew-resize;
+.ambient-illumination-light {
+  background-image:
+    radial-gradient(60% 50% at 88% 8%, rgba(185, 203, 232, 0.32) 0%, rgba(245, 247, 251, 0) 70%),
+    radial-gradient(45% 40% at 8% 90%, rgba(23, 59, 120, 0.05) 0%, rgba(245, 247, 251, 0) 72%);
+}
+
+.ambient-illumination-dark {
+  background-image:
+    radial-gradient(55% 45% at 85% 6%, rgba(23, 59, 120, 0.48) 0%, rgba(16, 24, 39, 0) 72%),
+    radial-gradient(45% 40% at 10% 85%, rgba(185, 203, 232, 0.08) 0%, rgba(16, 24, 39, 0) 70%);
+}
+
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
 }

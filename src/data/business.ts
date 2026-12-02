@@ -15,168 +15,118 @@ export const BUSINESS_INFO = {
 } as const;
 
 export const NAV_LINKS = [
-  { label: 'Services', href: '#services' },
   { label: 'Transformations', href: '#before-after' },
-  { label: 'Sofa Care', href: '#upholstery' },
-  { label: 'Home Care', href: '#residential' },
-  { label: 'Move-In', href: '#move-in' },
-  { label: 'Approach', href: '#approach' },
-  { label: 'Gallery', href: '#gallery' },
+  { label: 'Sofa Care', href: '#sofa-cleaning' },
+  { label: 'Residential', href: '#residential-cleaning' },
+  { label: 'Move-In', href: '#move-in-cleaning' },
   { label: 'Contact', href: '#booking' },
 ] as const;
 
-export interface ServiceItem {
+export interface ServiceOption {
   id: string;
   index: string;
   title: string;
-  subtitle: string;
-  description: string;
-  details: string[];
-  image: string;
-  imageAlt: string;
   whatsappTopic: string;
 }
 
-export const PRIMARY_SERVICES: ServiceItem[] = [
+export const ALL_SERVICES: ServiceOption[] = [
   {
     id: 'before-after',
     index: '01',
     title: 'Before & After Transformations',
-    subtitle: 'Full Property Resets · Heavy Restoration',
-    description:
-      'End-to-end restoration for heavily lived-in or cluttered spaces, turning chaotic interiors into bright, inspection-ready homes.',
-    details: [
-      'Initial on-site walkthrough and structured room-by-room reset plan',
-      'Full clearing, surface scrubbing, and deep stain removal across rooms',
-      'Final handover verification backed by real field documentation',
-    ],
-    image: MEDIA_ASSETS.services.beforeAfter,
-    imageAlt: 'Crystal-blue tiled swimming pool and deck restored by DR. Q Cleaning & Fumigation Services',
-    whatsappTopic: 'Before & After Property Transformation',
+    whatsappTopic: 'Before & After Transformations',
   },
   {
     id: 'sofa-upholstery',
     index: '02',
-    title: 'Sofa / Upholstery Cleaning',
-    subtitle: 'Fabric Sectionals · Velvet · Area Rugs',
-    description:
-      'Commercial wet-dry extraction and delicate brush agitation designed to lift embedded dust, spills, and odours from seating and rugs.',
-    details: [
-      'Deep-fibre extraction on modular sofas, cushions, and fabric suites',
-      'Delicate hand agitation for velvet and textured armchairs',
-      'Rotary brush shampooing and controlled extraction for area rugs',
-    ],
-    image: MEDIA_ASSETS.services.sofaUpholstery,
-    imageAlt: 'DR. Q technician operating wet-dry extraction vacuum on grey sofa cushions',
+    title: 'Sofa & Upholstery Cleaning',
     whatsappTopic: 'Sofa / Upholstery Cleaning',
   },
   {
     id: 'residential',
     index: '03',
     title: 'Residential Cleaning',
-    subtitle: 'Apartments · Duplexes · Recurring Upkeep',
-    description:
-      'Methodical home care covering living rooms, bedrooms, kitchens, and marble bathrooms with disciplined attention to every finish.',
-    details: [
-      'Living room, staircase, and high-traffic tile or marble floor care',
-      'Kitchen degreasing, fixture wipe-downs, and bathroom descaling',
-      'Scheduled recurring upkeep or thorough one-off deep cleans',
-    ],
-    image: MEDIA_ASSETS.services.residential,
-    imageAlt: 'Overhead view of DR. Q technician servicing living room seating and floors',
     whatsappTopic: 'Residential Cleaning',
   },
   {
     id: 'move-in',
     index: '04',
     title: 'Move-In Cleaning',
-    subtitle: 'Pre-Occupancy · Move-Out Handovers',
-    description:
-      'Thorough pre-occupancy sanitization ensuring floors, closets, window grilles, and bathrooms are spotless before you unpack.',
-    details: [
-      'Top-to-bottom dusting of ceilings, cornices, and louver frames',
-      'Deep scrubbing of vacant bedroom tiles, bathrooms, and sinks',
-      'Fresh sanitization of touchpoints and fittings ahead of move-in day',
-    ],
-    image: MEDIA_ASSETS.services.moveIn,
-    imageAlt: 'Polished sunlit tiled bedroom floor ready for move-in occupancy',
     whatsappTopic: 'Move-In Cleaning',
   },
-];
-
-export const ADDITIONAL_SERVICES: ServiceItem[] = [
   {
-    id: 'post-construction',
+    id: 'fumigation-post-construction',
     index: '05',
-    title: 'Post-Construction Cleaning',
-    subtitle: 'New Builds · Renovations',
-    description:
-      'Fine builders-dust extraction, paint-speck removal, and marble or porcelain floor detailing for newly completed properties.',
-    details: [
-      'Removal of cement haze, grout residue, and fine construction dust',
-      'Detailing of newly installed fixtures, cabinetry, and staircases',
-    ],
-    image: MEDIA_ASSETS.services.postConstruction,
-    imageAlt: 'Newly finished marble bathroom walls, sink, and porcelain tiles cleaned after renovation',
-    whatsappTopic: 'Post-Construction Cleaning',
-  },
-  {
-    id: 'window-detailing',
-    index: '06',
-    title: 'Window Detailing',
-    subtitle: 'Glazing · Tracks · Louvers',
-    description:
-      'Streak-free glass polishing and frame cleaning across tall residential windows, louvers, and interior glass balustrades.',
-    details: [
-      'Frame, track, and burglar-bar wipe-down before glass polishing',
-      'Clear finishing across interior glazing and stair glass rails',
-    ],
-    image: MEDIA_ASSETS.services.windows,
-    imageAlt: 'DR. Q team member detailing tall windows over polished flooring',
-    whatsappTopic: 'Window Detailing',
-  },
-  {
-    id: 'targeted-fumigation',
-    index: '07',
-    title: 'Targeted Fumigation',
-    subtitle: 'Bed Bugs · Perimeter Control',
-    description:
-      'Focused indoor pest control and bed bug extermination delivered with protective gear across bedrooms, drapery, and crevices.',
-    details: [
-      'Targeted bed bug treatment across seams, frames, and high corners',
-      'Perimeter indoor application followed by safe surface readiness',
-    ],
-    image: MEDIA_ASSETS.services.fumigation,
-    imageAlt: 'Specialist applying high-reach perimeter fumigation treatment around drapery',
-    whatsappTopic: 'Targeted Fumigation',
+    title: 'Post-Construction & Targeted Fumigation',
+    whatsappTopic: 'Post-Construction & Targeted Fumigation',
   },
 ];
 
-export const ALL_SERVICES: ServiceItem[] = [...PRIMARY_SERVICES, ...ADDITIONAL_SERVICES];
+export const SERVICE_EXPERIENCE_COPY = {
+  beforeAfter: {
+    eyebrow: '01 · Restorative Proof',
+    title: 'Before & After Transformations',
+    description:
+      'End-to-end restoration for weathered pools, post-construction kitchens, and tiled interiors—turning heavy buildup back into clean, inspection-ready spaces.',
+    whatsappTopic: 'Before & After Transformations',
+  },
+  sofa: {
+    eyebrow: '02 · Upholstery Extraction',
+    title: 'Sofa & Upholstery Cleaning',
+    description:
+      'Commercial wet-dry extraction, gentle rotary brush agitation, and high-velocity air drying tailored for fabric sofas, armchairs, and woven area rugs.',
+    whatsappTopic: 'Sofa / Upholstery Cleaning',
+    highlights: [
+      'Deep-fibre stain extraction for sectionals and velvet armchairs',
+      'Rotary shampoo rinsing for textured living-room rugs',
+      'High-velocity royal-blue air drying for faster room readiness',
+    ],
+  },
+  residential: {
+    eyebrow: '03 · Private Home Upkeep',
+    title: 'Residential Cleaning',
+    description:
+      'Discreet, methodical care across Lagos living rooms, kitchens, bedrooms, and marble floors—delivering consistent domestic presentation without disruption.',
+    whatsappTopic: 'Residential Cleaning',
+  },
+  moveIn: {
+    eyebrow: '04 · Pre-Occupancy Handovers',
+    title: 'Move-In Cleaning',
+    description:
+      'Top-to-bottom sanitization of kitchens, marble baths, glass balustrades, and wardrobes so your new home is immaculate before day-one arrival.',
+    whatsappTopic: 'Move-In Cleaning',
+    highlights: [
+      'Kitchen waterfall islands, cabinetry, and porcelain walls degreased',
+      'Primary bathrooms, soaking tubs, mirrors, and fittings sanitized',
+      'Chandelier halls, staircases, and tall window frames detailed',
+    ],
+  },
+  previewImage: MEDIA_ASSETS.moveInGallery[0].src,
+} as const;
 
-export const OPERATIONAL_PILLARS = [
+export const WHY_DRQ_PILLARS = [
   {
     index: '01',
     title: 'Commercial-Grade Equipment',
     description:
-      'Industrial wet-dry extractors, rotary rug scrubbers, and proper protective gear brought directly to every Lagos property.',
+      'Industrial wet-dry extractors, rotary scrubbers, high-velocity dryers, and proper protective gear deployed directly to your site.',
   },
   {
     index: '02',
-    title: 'Cleaning & Fumigation Under One Roof',
+    title: 'Cleaning & Fumigation Unified',
     description:
-      'Coordinate deep cleaning, upholstery extraction, post-construction finishing, and targeted pest control with one accountable crew.',
+      'Coordinate deep cleaning, upholstery restoration, post-construction finishing, and targeted pest control with one accountable crew.',
   },
   {
     index: '03',
-    title: 'Transparent Field Documentation',
+    title: 'Documented Standards',
     description:
-      'Our team records genuine intake walkthroughs and completed handovers so clients see the real standard of work.',
+      'Every project is photographed truthfully at intake and handover—relying strictly on genuine results achieved by our Lagos team.',
   },
   {
     index: '04',
-    title: 'Direct Lagos Dispatch',
+    title: 'Direct Isolo Dispatch',
     description:
-      'Reach our Isolo operations desk directly on +234 813 736 1625 by phone or WhatsApp for scheduling across Lagos.',
+      'Speak straight to our operations desk on +234 813 736 1625 by phone or WhatsApp for scheduling anywhere in Lagos.',
   },
 ] as const;

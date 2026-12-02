@@ -1,35 +1,27 @@
 import { Navbar } from './components/Navbar';
 import { Hero } from './components/Hero';
-import { ServicesSection } from './components/ServicesSection';
-import { BeforeAfterSection } from './components/BeforeAfterSection';
-import { SofaUpholsterySection } from './components/SofaUpholsterySection';
-import { ResidentialSection } from './components/ResidentialSection';
-import { MoveInSection } from './components/MoveInSection';
-import { ApproachSection } from './components/ApproachSection';
-import { GallerySection } from './components/GallerySection';
-import { TrustSection } from './components/TrustSection';
+import { BeforeAfterExperience } from './components/BeforeAfterExperience';
+import { SofaExperience } from './components/SofaExperience';
+import { ResidentialExperience } from './components/ResidentialExperience';
+import { MoveInExperience } from './components/MoveInExperience';
+import { WhyDrQSection } from './components/WhyDrQSection';
 import { BookingSection } from './components/BookingSection';
 import { Footer } from './components/Footer';
-import { FloatingWhatsApp } from './components/FloatingWhatsApp';
 
 export default function App() {
   return (
-    <div className="min-h-screen bg-white text-[#0A0A0C]">
+    <div className="min-h-screen bg-[#F5F7FB] text-[#101827]">
       <Navbar />
       <main>
         <Hero />
-        <ServicesSection />
-        <BeforeAfterSection />
-        <SofaUpholsterySection />
-        <ResidentialSection />
-        <MoveInSection />
-        <ApproachSection />
-        <GallerySection />
-        <TrustSection />
+        <BeforeAfterExperience />
+        <SofaExperience />
+        <ResidentialExperience />
+        <MoveInExperience />
+        <WhyDrQSection />
         <BookingSection />
       </main>
       <Footer />
-      <FloatingWhatsApp />
     </div>
   );
 }
